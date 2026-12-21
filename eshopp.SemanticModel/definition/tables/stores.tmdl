@@ -1,0 +1,68 @@
+table stores
+	lineageTag: e4dd1959-2c2c-4b00-97e3-758b59613ae0
+
+	measure oldest_store_open_date = MIN(stores[store_open_date])
+		formatString: General Date
+		lineageTag: e9ad401f-d9f6-45a0-ac67-0656b54c195b
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c6d9e4de-cff6-40db-81e6-f83f4d7d92ec
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 4149d1b8-4a99-4af1-877b-bb146275dc36
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 60016ae8-6eb8-4ed7-b2c4-3b8cc5bb26b8
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f8078e3-2534-4f79-8cfc-d733027de4d3
+		summarizeBy: none
+		sourceColumn: store_open_date
+
+		variation Variation
+			isDefault
+			relationship: 764945e7-833f-4d3a-bfd1-0795145f6fad
+			defaultHierarchy: LocalDateTable_414fb20d-6c12-452d-b604-1edd8e3e09e4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column store_location
+		dataType: string
+		lineageTag: c292e662-e175-4d8f-b7af-8be8bd90a488
+		summarizeBy: none
+		sourceColumn: store_location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\joshu\Documents\dataviz-project\stores.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"store_id", Int64.Type}, {"store_name", type text}, {"store_type", type text}, {"store_open_date", type date}, {"store_location", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

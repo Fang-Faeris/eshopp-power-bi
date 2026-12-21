@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "87f53c97c5a8d0fe3d62",
+  "displayName": "KPIs",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}
